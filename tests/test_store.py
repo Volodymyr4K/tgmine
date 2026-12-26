@@ -762,7 +762,7 @@ class TestStoreInvariants(unittest.TestCase):
             elif not c and e.get("geo_conf") == "centroid":
                 ok = True
             else:
-                ok = (haversine((e["lat"], e["lon"]), c) <= 400 if c
+                ok = (haversine((e["lat"], e["lon"]), c) <= cfg.geo_km.get(e["region"], 400) if c
                       else near_theater(e["lat"], e["lon"]))
             if not ok:
                 bad.append((e["id"], e.get("region"), e["lat"], e["lon"]))
